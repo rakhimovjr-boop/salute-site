@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta property="og:title" content="Salute — бытовая и профессиональная химия от производителя">
 <meta property="og:description" content="Цены первых рук. Производим любую бытовую и профхимию, СТМ под ваш бренд. Ташкент.">
-<meta property="og:image" content="img/salute-gel5-red.jpg">
+<meta property="og:image" content="img/salute-gel5-red.jpg?v=3">
 <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="apple-touch-icon" href="img/favicon-180.png">
@@ -403,9 +403,9 @@ footer.site .fl img{height:24px;width:auto}
           </div>
         </div>
         <div class="collage" aria-hidden="true">
-          <img src="img/salute-gel5-red.jpg" alt="">
-          <img src="img/salute-antifat.jpg" alt="">
-          <img src="img/salute-cream-blue.jpg" alt="">
+          <img src="img/salute-gel5-red.jpg?v=3" alt="">
+          <img src="img/salute-antifat.jpg?v=3" alt="">
+          <img src="img/salute-cream-blue.jpg?v=3" alt="">
         </div>
       </div>
       <div class="pillars">
@@ -684,13 +684,13 @@ const nf=n=>n.toLocaleString('ru-RU').replace(/ /g,' ');
 function renderGrid(){
   const g=document.getElementById('grid'), t=T[L];
   g.innerHTML=P.map((p,i)=>`<article class="card" data-f="${p.f}" style="--c:${p.img[0][1]}"${filter!=='all'&&p.f!==filter?' hidden':''}>
-    <div class="plinth">${p.hit?`<span class="hit">${star}${t.hit}</span>`:''}<img id="im${i}" src="img/${p.img[0][0]}.jpg" alt="${p.b} — ${p[L]}" loading="lazy"></div>
+    <div class="plinth">${p.hit?`<span class="hit">${star}${t.hit}</span>`:''}<img id="im${i}" src="img/${p.img[0][0]}.jpg?v=3" alt="${p.b} — ${p[L]}" loading="lazy"></div>
     <div class="cbody"><span class="meta">${p.b}${p.v?` <i>· ${L==='zh'?p.v.replace(/мл/g,'ml').replace(/ л/g,' L').replace(/ г/g,' g'):p.v}</i>`:''}</span><h3>${p[L]}</h3>
     <div class="sw">${p.img.length>1?p.img.map((v,j)=>`<button type="button" style="background:${v[1]}" aria-pressed="${j===0}" aria-label="${j+1}" data-p="${i}" data-v="${j}"></button>`).join(''):''}</div>
     <div class="foot">${p.r?`<b>${star}${L==='zh'?p.r.replace(',','.'):p.r}</b><span>${nf(p.n)} ${t.rev}</span>`:`<span>${t.opt}</span>`}</div></div></article>`).join('');
   g.querySelectorAll('.sw button').forEach(d=>d.addEventListener('click',()=>{
     const p=P[d.dataset.p], v=p.img[d.dataset.v], card=d.closest('.card'), im=document.getElementById('im'+d.dataset.p);
-    im.src=`img/${v[0]}.jpg`; card.style.setProperty('--c',v[1]);
+    im.src=`img/${v[0]}.jpg?v=3`; card.style.setProperty('--c',v[1]);
     d.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===d));
   }));
 }
